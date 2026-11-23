@@ -7,7 +7,8 @@ Purpose of this sample project is to make students familiar with basic technolog
 
 ## Quickstart
 
-NOTE: The Quickstart requires Java 25 and a recent Git (2.56 or newer preferred) to be available on your machine. If you miss any of those go through the steps described in <<prerequisites>>.
+NOTE: The Quickstart requires Java 25 and a recent Git (2.56 or newer preferred) to be available on your machine.
+If you miss any of those go through the steps described in <<prerequisites>>.
 Also, note that you have to run `mvnw.cmd` instead of `./mvnw` if you run Windows by accident.
 
 [source, shell]
@@ -24,9 +25,9 @@ Note that the standard admin user is named `boss` and has the password `123`.
 
 ## Prerequisites
 
-### Java 25
+### Java 21
 
-https://adoptium.net/temurin/releases/?version=25[Download] the binaries, install. Make sure the console shows something like this:
+https://adoptium.net/temurin/releases/?version=21[Download] the binaries, install. Make sure the console shows something like this:
 
 [source, bash]
 ----
@@ -91,7 +92,7 @@ Rapid application development framework based on Spring (see below).
 - https://spring.io/guides[Getting started guides]
 - https://projects.spring.io/spring-boot[Project home]
 
-### Spring 5
+### Spring 7
 
 The de-facto standard Java application framework.
 
@@ -100,7 +101,7 @@ The de-facto standard Java application framework.
 
 ### Spring Data JPA
 
-Spring module to easily build data access layers using JPA 2.1 (Java Persistence API).
+Spring module to easily build data access layers using JPA 3.2 (Jakarta Persistence API).
 
 - https://spring.io/guides?filter=jpa[Getting started guides]
 - https://projects.spring.io/spring-data-jpa[Project home]
@@ -111,3 +112,35 @@ Library to build HTML web views using natural templating.
 
 - https://spring.io/guides/gs/serving-web-content[Getting started guide]
 - https://www.thymeleaf.org/doc/tutorials/3.0/usingthymeleaf.html[Tutorial]
+
+
+## Tests
+
+There are a number of tests in this project. You can run them with the following command:
+[source, shell]
+----
+$ ./mvnw test
+----
+
+All levels of tests are present in this project, including unit tests, integration tests and end-to-end tests.
+The end-to-end tests are implemented using Selenide.
+Read the `src/test/java/selenidePageObjects` package for more information (Readme).
+
+### UI tests in the CI
+
+The Selenide tests (all test classes tagged with `@Tag("UI")`) are slow, so they are *not* executed on every push or pull request.
+The regular build (`.github/workflows/build.yaml`) excludes them, the workflow `.github/workflows/ui-tests.yaml` runs them:
+
+* automatically every night (03:00 UTC, on the default branch), but only if something relevant changed since the last run
+(files under `src/`, `pom.xml`, the Maven wrapper or the workflow itself; `.adoc`/`.md` files are ignored),
+* manually via _Actions_ -> _UI tests (Selenide)_ -> _Run workflow_ (any branch can be selected, always runs the tests).
+
+Every UI test class has to be tagged with `@Tag("UI")` (or extend `AbstractAcceptanceTests`).
+You don't have to remember this: `UiTestTaggingTests` (an ArchUnit test that runs in every build) fails as soon as a test class uses Selenide or Selenium, directly, via a superclass or via the page objects, without that tag.
+
+To run only the UI tests or only the other tests locally:
+[source, shell]
+----
+$ ./mvnw test -Dgroups=UI
+$ ./mvnw test -DexcludedGroups=UI
+----
