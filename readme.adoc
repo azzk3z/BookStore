@@ -125,6 +125,7 @@ $ ./mvnw test
 All levels of tests are present in this project, including unit tests, integration tests and end-to-end tests.
 The end-to-end tests are implemented using Selenide.
 Read the `src/test/java/selenidePageObjects` package for more information (Readme).
+The UI tests configure Chrome and Firefox to request German pages, so their text assertions do not depend on the browser's default language.
 
 ### UI tests in the CI
 

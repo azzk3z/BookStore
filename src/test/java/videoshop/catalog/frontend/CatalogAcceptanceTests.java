@@ -22,6 +22,10 @@ import org.junit.jupiter.api.Test;
 import selenidePageObjects.LoginPage;
 import videoshop.AT;
 import videoshop.AbstractAcceptanceTests;
+import videoshop.TestBrowserLanguage;
+
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.*;
@@ -56,7 +60,11 @@ class CatalogAcceptanceTests extends AbstractAcceptanceTests {
 	void goToBluRayCatalog() {
 		open("");
 
-		var burayLink = $$(".item").find(text("BluRay Katalog"));
+		// load the message properties to get the correct name for the link.
+		// This is important since we want to test the application in different languages.
+		// Save way in addition to the setup of language in browsers
+		var bluRayLinkName = ResourceBundle.getBundle("messages", Locale.GERMAN).getString("nav.blurayCatalog");
+		var burayLink = $$(".item").find(text(bluRayLinkName));
 		burayLink.shouldBe(visible);
 
 		burayLink.click();
@@ -106,9 +114,12 @@ class CatalogAcceptanceTests extends AbstractAcceptanceTests {
 		// second user in new browser
 		SelenideDriver browser2 = new SelenideDriver(
 				new SelenideConfig().browser("firefox") // only to show that we can use a different browser.
+									.browserCapabilities(TestBrowserLanguage.firefoxOptions())
 									.baseUrl("http://localhost:" + port + "/")
 		);
 		try { // try to ensure that the browser is closed even if the test fails
+			browser2.open("");
+			browser2.$$(".item").find(text("DVD Katalog")).shouldBe(visible);
 			browser2.open("login", LoginPage.class)
 					.login(customerUser, customerPassword);
 			browser2.$("#content").$("p").should(exist);

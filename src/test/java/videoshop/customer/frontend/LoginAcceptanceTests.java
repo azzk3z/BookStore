@@ -24,6 +24,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import selenidePageObjects.*;
 import videoshop.AT;
+import videoshop.TestBrowserLanguage;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.*;
@@ -63,6 +64,7 @@ class LoginAcceptanceTests {
 
 	@BeforeEach
 	void setup() {
+		TestBrowserLanguage.configureDefaultBrowser();
 		if (withDelay) {
 			WebDriverRunner.addListener(new SlowMotionListener());
 		}

@@ -40,6 +40,7 @@ public abstract class AbstractAcceptanceTests {
 	public void setupConfiguration() {
 		// Override the base URL for Selenide
 		Configuration.baseUrl = "http://localhost:" + port + "/";
+		TestBrowserLanguage.configureDefaultBrowser();
 
 		if (withDelay) {
 			WebDriverRunner.addListener(new SlowMotionListener());
