@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Quản lý sách', ~{:: #content})}">
+<body>
+<section id="content">
+    <nav th:replace="~{admin/navigation :: menu('books')}"></nav>
+    <div class="section-heading">
+        <h1>Quản lý sách</h1>
+        <a class="button" th:href="@{/admin/books/new}">Thêm sách</a>
+    </div>
+    <div class="table-wrap panel">
+        <table>
+            <caption class="sr-only">Danh sách sách quản trị</caption>
+            <thead><tr><th scope="col">Tên sách</th><th scope="col">ISBN</th><th scope="col">Thể loại</th><th scope="col">Giá bán</th><th scope="col">Thao tác</th></tr></thead>
+            <tbody>
+            <tr th:each="book : ${catalog}">
+                <td><a th:href="@{/books/{id}(id=${book.id})}" th:text="${book.name}"></a>
+                    <div class="muted" th:text="${book.author}"></div></td>
+                <td th:text="${book.isbn}"></td>
+                <td th:text="${book.genre.label}"></td>
+                <td class="price" th:text="${#numbers.formatInteger(book.price.number.longValue(), 1, 'POINT') + ' ₫'}"></td>
+                <td><a th:href="@{/admin/books/{id}/edit(id=${book.id})}" th:aria-label="${'Sửa ' + book.name}">Sửa</a></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

@@ -1,73 +1,37 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      th:replace="~{layout :: layout(content=~{:: #content}, title=${disc.name})}">
-    <head>
-    </head>
-    <body>
-        <section id="content">
-            <div class="ui items">
-                <div class="item">
-                    <div class="image">
-                        <img th:src="@{/resources/img/cover/{name}.jpg(name=${disc.image})}"
-                             src="../static/resources/img/cover/lac.jpg"/>
-                    </div>
-                    <div class="content">
-                        <a class="header" th:text="${disc.name}">Last Action Hero</a>
-                        <div class="meta">
-                            <span th:text="${disc.genre}">Action</span>
-                            <span th:text="${{disc.price}}">9.99 €</span>
-                        </div>
-                        <div class="description">
-                            <p>Vorrat:</p>
-                            <p th:text="${quantity}">10</p><br/>
-                            <form class="ui form" method="post" th:action="@{/cart}" th:if="${orderable}">
-                                <input type="hidden" name="pid" value="0" th:value="${disc.id}"/>
-                                <div class="field">
-                                    <label for="number">Anzahl</label>
-                                    <input id="number" type="number" name="number" min="1" max="5" step="1" value="1"/><br/>
-                                </div>
-                                <button type="submit" class="ui labeled icon button">
-                                    <i class="add to cart icon"></i><span th:text="#{detail.addToBasket}"> Hinzufügen</span>
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: layout(${book.name}, ~{:: #content})}">
+<body>
+<section id="content">
+    <a class="back-link" th:href="@{/books}">Danh mục sách</a>
+    <div class="detail">
+        <div class="detail-cover">
+            <img th:src="@{/resources/img/cover/{image}(image=${book.image})}" width="420" height="590"
+                 th:alt="${'Bìa ' + book.name}">
+        </div>
+        <div class="detail-copy">
+            <a class="genre" th:href="@{/books(genre=${book.genre.name()})}" th:text="${book.genre.label}"></a>
+            <h1 th:text="${book.name}"></h1>
+            <p class="byline" th:text="${book.author}"></p>
+            <p class="description" th:text="${book.description}"></p>
+            <dl class="metadata">
+                <div><dt>ISBN</dt><dd th:text="${book.isbn}"></dd></div>
+                <div><dt>Nhà xuất bản</dt><dd th:text="${book.publisher}"></dd></div>
+                <div><dt>Năm xuất bản</dt><dd th:text="${book.publicationYear}"></dd></div>
+            </dl>
+            <div class="detail-purchase">
+                <strong class="price" th:text="${#numbers.formatInteger(book.price.number.longValue(), 1, 'POINT') + ' ₫'}"></strong>
+                <span class="stock" th:classappend="${quantity == 0} ? 'sold-out'" th:text="${quantity > 0 ? 'Còn ' + quantity + ' cuốn' : 'Hết hàng'}"></span>
             </div>
-
-            <div class="ui comments">
-                <h3 class="ui dividing header" th:text="#{detail.comment.comments}">Kommentare</h3>
-
-                <div class="comment" th:each="comment : ${disc.comments}">
-                    <div class="content">
-                        <div class="metadata">
-                            <div class="rating">
-                                <i class="star icon"></i>
-                                <span th:text="${comment.rating}">5</span>
-                            </div>
-                        </div>
-                        <div class="text" th:text="${comment.text}">Guter Film vong Inhalt her</div>
-                    </div>
+            <form class="form-row" sec:authorize="hasRole('CUSTOMER')" th:if="${quantity > 0}" method="post" th:action="@{/cart}">
+                <input type="hidden" name="pid" th:value="${book.id}">
+                <div><label for="number">Số lượng</label>
+                    <input class="quantity" id="number" type="number" name="number" min="1" th:max="${quantity}" value="1" required>
                 </div>
-
-                <form class="ui reply form" role="form" th:object="${commentAndRating}" th:action="@{/disc/{id}/comments(id=${disc.id})}" method="post">
-                    <p class="ui negative message" th:if="${#fields.hasErrors('*')}">
-                        Einige Angaben sind nicht korrekt.
-                    </p>
-                    <div class="field" th:classappend="${#fields.hasErrors('comment')} ? 'error' : ''">
-                        <label th:text="#{detail.comment.addComment}" for="comment">Kommentieren</label>
-                        <textarea id="comment" name="comment" th:field="*{comment}" cols="40" rows="5" required="required"></textarea><br/>
-                    </div>
-                    <div class="field" th:classappend="${#fields.hasErrors('rating')} ? 'error' : ''">
-                        <label th:text="#{detail.comment.rating}" for="rating">Bewertung</label>
-                        <input id="rating" name="rating" type="number" th:field="*{rating}" value="5" required="required" min="1" max="5" />
-                    </div>
-                    <button type="submit" class="ui labeled icon button">
-                        <i class="icon edit"></i><span th:text="#{detail.comment.addComment}"> Kommentieren</span>
-                    </button>
-                </form>
-            </div>
-        </section>
-    </body>
+                <button class="button" type="submit">Thêm vào giỏ hàng</button>
+            </form>
+            <a class="button" sec:authorize="isAnonymous()" th:if="${quantity > 0}" th:href="@{/cart}">Đăng nhập để mua</a>
+        </div>
+    </div>
+</section>
+</body>
 </html>

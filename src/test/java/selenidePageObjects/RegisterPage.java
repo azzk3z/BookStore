@@ -27,7 +27,7 @@ public class RegisterPage {
 		$("#name").setValue(username);
 		$("#password").setValue(password);
 		$("#address").setValue(address);
-		$("button[type='submit']").click();
+		$("#form button[type='submit']").click();
 		return page(RegisterRequest.class);
 	}
 

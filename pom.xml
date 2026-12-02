@@ -2,9 +2,10 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>de.tudresden.inf.st</groupId>
-	<artifactId>videoshop</artifactId>
+	<artifactId>bookstore</artifactId>
 	<version>6.0.0-SNAPSHOT</version>
-	<description>The videoshop is a sample web application based on Spring Boot and the Salespoint framework.</description>
+	<name>BookStore</name>
+	<description>BookStore MVP adapted from VideoShop using Spring Boot and Salespoint.</description>
 
 	<parent>
 		<groupId>de.tudresden.inf.st.lab</groupId>
@@ -14,21 +15,6 @@
 	</parent>
 
 	<dependencies>
-
-		<dependency>
-			<groupId>org.webjars</groupId>
-			<artifactId>Semantic-UI</artifactId>
-			<version>2.5.0</version>
-			<scope>runtime</scope>
-		</dependency>
-
-		<dependency>
-			<groupId>org.webjars</groupId>
-			<artifactId>jquery</artifactId>
-			<version>3.7.1</version>
-			<scope>runtime</scope>
-		</dependency>
-
         <dependency>
             <groupId>com.codeborne</groupId>
             <artifactId>selenide</artifactId>

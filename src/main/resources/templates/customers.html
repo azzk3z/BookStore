@@ -1,25 +1,21 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      th:replace="~{layout :: layout(content=~{:: #content}, title=#{customers.title})}">
-    <head>
-    </head>
-    <body>
-        <section id="content">
-            <table class="ui celled table">
-                <thead>
-                <tr>
-                    <th th:text="#{customers.name}">Name</th>
-                    <th th:text="#{customers.address}">Anschrift</th>
-                </tr>
-                </thead>
-                <tbody th:remove="all-but-first">
-                <tr th:each=" customer : ${customerList}">
-                    <td th:text="${customer.userAccount.id}">Paul</td>
-                    <td th:text="${customer.address}">Nöthnitzer Straße 46</td>
-                </tr>
-                </tbody>
-            </table>
-        </section>
-    </body>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Khách hàng', ~{:: #content})}">
+<body>
+<section id="content">
+    <nav th:replace="~{admin/navigation :: menu('customers')}"></nav>
+    <h1>Khách hàng</h1>
+    <div class="table-wrap panel">
+        <table>
+            <caption class="sr-only">Danh sách khách hàng</caption>
+            <thead><tr><th scope="col">Tên đăng nhập</th><th scope="col">Địa chỉ</th></tr></thead>
+            <tbody>
+            <tr th:each="customer : ${customerList}">
+                <td th:text="${customer.userAccount.username}"></td>
+                <td th:text="${customer.address}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
 </html>

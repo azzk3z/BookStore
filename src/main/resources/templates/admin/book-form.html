@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(${book != null ? 'Sửa sách' : 'Thêm sách'}, ~{:: #content})}">
+<body>
+<section id="content">
+    <nav th:replace="~{admin/navigation :: menu('books')}"></nav>
+    <div class="panel editor">
+        <h1 th:text="${book != null ? 'Sửa sách' : 'Thêm sách'}"></h1>
+        <form class="editor-grid form-grid" method="post" th:object="${bookForm}"
+              th:action="${book != null} ? @{/admin/books/{id}(id=${book.id})} : @{/admin/books}">
+            <div class="full"><label for="name">Tên sách</label>
+                <input id="name" th:field="*{name}" th:errorclass="invalid" maxlength="255" required>
+                <p class="field-error" th:errors="*{name}"></p>
+            </div>
+            <div><label for="isbn">ISBN-13</label>
+                <input id="isbn" th:field="*{isbn}" th:errorclass="invalid" inputmode="numeric" maxlength="13" pattern="97[89][0-9]{10}" required>
+                <p class="field-error" th:errors="*{isbn}"></p>
+            </div>
+            <div><label for="author">Tác giả</label>
+                <input id="author" th:field="*{author}" th:errorclass="invalid" maxlength="255" required>
+                <p class="field-error" th:errors="*{author}"></p>
+            </div>
+            <div><label for="publisher">Nhà xuất bản</label>
+                <input id="publisher" th:field="*{publisher}" th:errorclass="invalid" maxlength="255" required>
+                <p class="field-error" th:errors="*{publisher}"></p>
+            </div>
+            <div><label for="publicationYear">Năm xuất bản</label>
+                <input id="publicationYear" type="number" th:field="*{publicationYear}" th:errorclass="invalid" min="1" max="9999" required>
+                <p class="field-error" th:errors="*{publicationYear}"></p>
+            </div>
+            <div><label for="genre">Thể loại</label>
+                <select id="genre" th:field="*{genre}" th:errorclass="invalid" required>
+                    <option value="">Chọn thể loại</option>
+                    <option th:each="option : ${genres}" th:value="${option.name()}" th:text="${option.label}"></option>
+                </select>
+                <p class="field-error" th:errors="*{genre}"></p>
+            </div>
+            <div><label for="price">Giá bán (VNĐ)</label>
+                <input id="price" type="number" th:field="*{price}" th:errorclass="invalid" min="1" max="999999999" required>
+                <p class="field-error" th:errors="*{price}"></p>
+            </div>
+            <div class="full"><label for="cover">Ảnh bìa mẫu</label>
+                <select id="cover" th:field="*{cover}" th:errorclass="invalid" required>
+                    <option value="">Chọn bìa mẫu</option>
+                    <option th:each="option : ${genres}" th:value="${option.name()}" th:text="${option.label}"></option>
+                </select>
+                <p class="field-error" th:errors="*{cover}"></p>
+            </div>
+            <div class="full"><label for="description">Mô tả</label>
+                <textarea id="description" th:field="*{description}" th:errorclass="invalid" rows="4" maxlength="2000" required></textarea>
+                <p class="field-error" th:errors="*{description}"></p>
+            </div>
+            <div class="full actions">
+                <button class="button" type="submit">Lưu sách</button>
+                <a th:href="@{/admin/books}">Hủy</a>
+            </div>
+        </form>
+    </div>
+</section>
+</body>
+</html>

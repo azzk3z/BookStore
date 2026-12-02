@@ -1,33 +1,27 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      th:replace="~{layout :: layout(content=~{:: #content}, title=#{stock.title})}">
-    <head>
-    </head>
-    <body>
-        <section id="content">
-            <table class="ui celled table">
-                <thead>
-                <tr>
-                    <th th:text="#{cart.movieTitle}">Titel</th>
-                    <th th:text="#{cart.count}">Anzahl</th>
-                </tr>
-                </thead>
-                <tbody th:remove="all-but-first">
-                <tr th:each=" item : ${stock}">
-                    <td th:text="${item.product.name}">Last Action Hero</td>
-                    <td th:text="${{item.quantity}}">9000</td>
-                </tr>
-                <tr>
-                    <td>Last Action Hero</td>
-                    <td>9000</td>
-                </tr>
-                <tr>
-                    <td>Last Action Hero</td>
-                    <td>9000</td>
-                </tr>
-                </tbody>
-            </table>
-        </section>
-    </body>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Quản lý tồn kho', ~{:: #content})}">
+<body>
+<section id="content">
+    <nav th:replace="~{admin/navigation :: menu('stock')}"></nav>
+    <h1>Quản lý tồn kho</h1>
+    <div class="table-wrap panel">
+        <table>
+            <caption class="sr-only">Số lượng tồn của từng sách</caption>
+            <thead><tr><th scope="col">Tên sách</th><th scope="col">Số cuốn tồn</th><th scope="col">Điều chỉnh tồn kho</th></tr></thead>
+            <tbody>
+            <tr th:each="item : ${stock}">
+                <td><a th:href="@{/books/{id}(id=${item.product.id})}" th:text="${item.product.name}"></a></td>
+                <td th:text="${item.quantity.amount.intValue()}"></td>
+                <td><form class="quantity-form" th:action="@{/stock/{id}(id=${item.product.id})}" method="post">
+                    <label class="sr-only" th:for="${'stock-' + item.id}" th:text="${'Số lượng tồn mới của ' + item.product.name}"></label>
+                    <input class="quantity" th:id="${'stock-' + item.id}" name="quantity" type="number" min="0" max="1000000"
+                           th:value="${item.quantity.amount.intValue()}" required>
+                    <button class="button small outline" type="submit">Cập nhật</button>
+                </form></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
 </html>

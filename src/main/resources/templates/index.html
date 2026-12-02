@@ -1,13 +1,31 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      th:replace="~{layout :: layout(~{:: #content})}">
-    <head>
-    </head>
-    <body>
-        <section id="content">
-            <h2 th:text="#{home.welcome}">Willkommen zu unserem Videoshop.</h2>
-            <p sec:authorize="isAuthenticated()" th:text="${'Hallo ' + #authentication?.name}">Hallo Nutzer</p>
-        </section>
-    </body>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:replace="~{layout :: layout('Trang chủ', ~{:: #content})}">
+<body>
+<section id="content">
+    <div class="hero">
+        <div class="hero-copy">
+            <p class="greeting" sec:authorize="isAuthenticated()" th:text="${'Xin chào, ' + #authentication.name}"></p>
+            <h1>Cuốn sách<br>tiếp theo của bạn.</h1>
+            <p>Từ truyện Việt đến khoa học và công nghệ, tìm sách theo chủ đề bạn muốn đọc hôm nay.</p>
+            <a class="button gold" th:href="@{/books}">Khám phá danh mục</a>
+        </div>
+        <div class="hero-media">
+            <img th:src="@{/resources/img/bookstore-hero.png}" width="1448" height="1086" alt="">
+        </div>
+    </div>
+    <section class="shelf" aria-labelledby="genres-heading">
+        <h2 id="genres-heading">Duyệt theo thể loại</h2>
+        <div class="genre-list">
+            <a class="genre-link" th:each="genre : ${genres}" th:href="@{/books(genre=${genre.name()})}" th:text="${genre.label}"></a>
+        </div>
+    </section>
+    <section class="shelf" aria-labelledby="featured-heading">
+        <div class="section-heading">
+            <h2 id="featured-heading">Sách nổi bật</h2>
+            <a th:href="@{/books}">Xem tất cả</a>
+        </div>
+        <div th:replace="~{catalog :: bookCards}"></div>
+    </section>
+</section>
+</body>
 </html>

@@ -1,44 +1,26 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      th:replace="~{layout :: layout(content=~{:: #content}, title=#{register.title})}">
-    <head>
-    </head>
-    <body>
-        <section id="content">
-            <form method="post" role="form" class="ui form" id="form" th:action="@{/register}" th:object="${registrationForm}">
-
-                <h3 class="ui dividing header" th:text="#{register.userdata}">Nutzerdaten</h3>
-
-                <div class="ui negative message" th:if="${#fields.hasErrors('*')}">
-                    <p>Einige Angaben sind nicht korrekt.</p>
-                </div>
-
-                <div class="field">
-                    <label for="name">Name</label>
-                    <input id="name" name="name" th:field="*{name}" th:errorclass="fieldError" type="text" required="required"/><br/>
-                    <div class="ui negative message" th:if="${#fields.hasErrors('name')}" th:errors="*{name}">
-                        <p>Der Name darf nicht leer sein.</p>
-                    </div>
-                </div>
-
-                <div class="field">
-                    <label th:text="#{register.password}" for="password">Passwort</label>
-                    <input id="password" name="password" th:field="*{password}" th:errorclass="fieldError" type="password"
-                           required="required"/><br/>
-                    <p th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Das Passwort darf
-                        nicht leer sein.</p>
-                </div>
-                <div class="field">
-                    <label th:text="#{register.address}" for="address">Straße</label>
-                    <input id="address" name="address" th:field="*{address}" th:errorclass="fieldError" type="text"
-                           required="required"/><br/>
-                    <p th:if="${#fields.hasErrors('address')}" th:errors="*{address}">Die Adresse darf
-                        nicht leer sein.</p>
-                </div>
-
-                <button type="submit" class="ui button" th:text="#{register.submit}">Registrieren</button>
-            </form>
-        </section>
-    </body>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Đăng ký', ~{:: #content})}">
+<body>
+<section id="content">
+    <div class="auth panel">
+        <h1>Đăng ký</h1>
+        <form class="form-grid" id="form" th:action="@{/register}" th:object="${registrationForm}" method="post">
+            <div><label for="name">Tên đăng nhập</label>
+                <input id="name" th:field="*{name}" th:errorclass="invalid" autocomplete="username" minlength="3" maxlength="64" required>
+                <p class="field-error" th:errors="*{name}"></p>
+            </div>
+            <div><label for="password">Mật khẩu</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" maxlength="64" required>
+                <p class="field-error" th:errors="*{password}"></p>
+            </div>
+            <div><label for="address">Địa chỉ</label>
+                <input id="address" th:field="*{address}" th:errorclass="invalid" autocomplete="street-address" maxlength="255" required>
+                <p class="field-error" th:errors="*{address}"></p>
+            </div>
+            <button class="button" type="submit">Tạo tài khoản</button>
+        </form>
+        <p class="auth-footer">Đã có tài khoản? <a th:href="@{/login}">Đăng nhập</a></p>
+    </div>
+</section>
+</body>
 </html>

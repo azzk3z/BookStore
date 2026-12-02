@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Đơn của tôi', ~{:: #content})}">
+<body>
+<section id="content">
+    <h1>Đơn của tôi</h1>
+    <div class="panel empty" th:if="${orders.empty}">
+        <p>Bạn chưa đặt đơn hàng nào.</p>
+        <a class="button" th:href="@{/books}">Tìm sách</a>
+    </div>
+    <article class="panel order" th:each="order : ${orders}">
+        <div class="order-heading">
+            <div>
+                <h2 th:text="${'Đơn #' + #strings.substring(order.id.toString(), 0, 8)}"></h2>
+                <p class="muted" th:text="${#temporals.format(order.dateCreated, 'dd/MM/yyyy HH:mm')}"></p>
+            </div>
+            <span class="stock" th:text="${#messages.msg('order.status.' + order.orderStatus)}"></span>
+        </div>
+        <div th:replace="~{:: orderLines(${order})}"></div>
+        <div class="total-row"><span>Tổng cộng</span><strong class="price" th:text="${#numbers.formatInteger(order.total.number.longValue(), 1, 'POINT') + ' ₫'}"></strong></div>
+    </article>
+</section>
+<ul class="order-lines" th:fragment="orderLines(order)">
+    <li th:each="line : ${order.orderLines}">
+        <span th:text="${line.productName + ' × ' + line.quantity.amount.intValue()}"></span>
+        <span class="price" th:text="${#numbers.formatInteger(line.price.number.longValue(), 1, 'POINT') + ' ₫'}"></span>
+    </li>
+</ul>
+</body>
+</html>

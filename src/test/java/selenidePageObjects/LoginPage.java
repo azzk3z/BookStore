@@ -25,10 +25,10 @@ import static com.codeborne.selenide.Selenide.*;
 
 
 /**
- * The SiteLoginPage class represents the Login Page of the VideoShop Application.
+ * The SiteLoginPage class represents the Login Page of the BookStore Application.
  *
  * <p>
- * This is a small example Class for Login of the VideoShop Application. It uses the PageObject Pattern to represent
+ * This is a small example Class for Login of the BookStore Application. It uses the PageObject Pattern to represent
  * the Login Page. It's a more advanced technique to test the UI of a Web Application.<br>
  * You can still use the simple Selenide Selectors to find elements on the page.
  * Below you can find a small description of the PageObject Pattern and its advantages and drawbacks.
@@ -68,7 +68,7 @@ public class LoginPage {
 	private SelenideElement userNameInput;
 	@FindBy(how = How.ID, using = "password")
 	private  SelenideElement passwordInput;
-	@FindBy(how = How.CSS, using = "button[type='submit']")
+	@FindBy(how = How.CSS, using = "form[action='/login'] button[type='submit']")
 	private SelenideElement submitButton;
 
 
@@ -85,7 +85,7 @@ public class LoginPage {
 	}
 
 	public static class LoginRequest extends Request {
-		@FindBy(how = How.CSS, using = "p")
+		@FindBy(how = How.CSS, using = ".greeting")
 		private SelenideElement message;
 
 		public SelenideElement getGreeting(){

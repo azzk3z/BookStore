@@ -32,7 +32,7 @@ public abstract class Request {
 	 * @throws Exception if the logout button is not found on the page. The Browser will close.
 	 */
 	public Request logout() throws Exception{
-		$("button[type='submit']").click();
+		$("form[action='/logout'] button[type='submit']").click();
 		return page(GeneralRequest.class);
 	}
 

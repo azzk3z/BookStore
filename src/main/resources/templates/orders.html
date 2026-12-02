@@ -1,28 +1,26 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      th:replace="~{layout :: layout(content=~{:: #content}, title=#{orders.title})}">
-    <head>
-    </head>
-    <body>
-        <section id="content">
-            <h2 th:text="#{orders.completed}"></h2>
-            <table class="ui celled table">
-                <thead>
-                <tr>
-                    <th th:text="#{orders.date}">Datum</th>
-                    <th th:text="#{orders.customer}">Kunde</th>
-                    <th th:text="#{orders.payed}">Bezahlt</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr th:each="order : ${ordersCompleted} ">
-                    <td th:text="${#temporals.format(order.dateCreated, 'dd.MM.yyyy HH:mm')}"></td>
-                    <td th:text="${order.userAccountIdentifier}"></td>
-                    <td th:text="${order.total}"></td>
-                </tr>
-                </tbody>
-            </table>
-        </section>
-    </body>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Quản lý đơn hàng', ~{:: #content})}">
+<body>
+<section id="content">
+    <nav th:replace="~{admin/navigation :: menu('orders')}"></nav>
+    <h1>Quản lý đơn hàng</h1>
+    <div class="panel empty" th:if="${orders.empty}"><p>Chưa có đơn hàng.</p></div>
+    <div class="table-wrap panel" th:unless="${orders.empty}">
+        <table>
+            <caption class="sr-only">Danh sách đơn hàng</caption>
+            <thead><tr><th scope="col">Đơn hàng</th><th scope="col">Khách hàng</th><th scope="col">Sách</th><th scope="col">Tổng cộng</th><th scope="col">Trạng thái</th></tr></thead>
+            <tbody>
+            <tr th:each="order : ${orders}" th:with="accountId=${order.userAccountIdentifier.toString()}">
+                <td><strong th:text="${'#' + #strings.substring(order.id.toString(), 0, 8)}"></strong>
+                    <div class="muted" th:text="${#temporals.format(order.dateCreated, 'dd/MM/yyyy HH:mm')}"></div></td>
+                <td th:text="${usernames.get(accountId) ?: accountId}"></td>
+                <td><div th:replace="~{history :: orderLines(${order})}"></div></td>
+                <td class="price" th:text="${#numbers.formatInteger(order.total.number.longValue(), 1, 'POINT') + ' ₫'}"></td>
+                <td th:text="${#messages.msg('order.status.' + order.orderStatus)}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
 </html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav class="admin-nav" aria-label="Quản trị cửa hàng" th:fragment="menu(active)">
+    <a th:href="@{/admin/books}" th:attr="aria-current=${active == 'books' ? 'page' : null}">Quản lý sách</a>
+    <a th:href="@{/stock}" th:attr="aria-current=${active == 'stock' ? 'page' : null}">Tồn kho</a>
+    <a th:href="@{/orders}" th:attr="aria-current=${active == 'orders' ? 'page' : null}">Đơn hàng</a>
+    <a th:href="@{/customers}" th:attr="aria-current=${active == 'customers' ? 'page' : null}">Khách hàng</a>
+</nav>
+</body>
+</html>

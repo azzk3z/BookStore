@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout('Xác nhận đặt hàng', ~{:: #content})}">
+<body>
+<section id="content">
+    <h1>Xác nhận đặt hàng</h1>
+    <div class="basket-layout">
+        <div class="table-wrap panel">
+            <table>
+                <caption class="sr-only">Sách trong đơn hàng</caption>
+                <thead><tr><th scope="col">Sách</th><th scope="col">Số lượng</th><th scope="col">Thành tiền</th></tr></thead>
+                <tbody>
+                <tr th:each="item : ${items}">
+                    <td th:text="${item.productName}"></td>
+                    <td th:text="${item.quantity.amount.intValue()}"></td>
+                    <td class="price" th:text="${#numbers.formatInteger(item.price.number.longValue(), 1, 'POINT') + ' ₫'}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <aside class="panel summary">
+            <h2>Thông tin thanh toán</h2>
+            <p>Thanh toán bằng tiền mặt ngoài hệ thống.</p>
+            <div class="total-row"><span>Tổng cộng</span><strong class="price" th:text="${#numbers.formatInteger(total.number.longValue(), 1, 'POINT') + ' ₫'}"></strong></div>
+            <form th:action="@{/checkout}" method="post">
+                <button class="button" type="submit">Xác nhận đặt hàng</button>
+            </form>
+            <a th:href="@{/cart}">Quay lại giỏ hàng</a>
+        </aside>
+    </div>
+</section>
+</body>
+</html>
